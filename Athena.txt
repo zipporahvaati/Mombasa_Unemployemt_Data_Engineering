@@ -1,0 +1,15 @@
+CREATE EXTERNAL TABLE IF NOT EXISTS mombasa_unemployment (
+    job_id STRING,
+    name STRING,
+    age INT,
+    gender STRING,
+    sector STRING,
+    date_reported DATE
+)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+WITH SERDEPROPERTIES (
+  'separatorChar' = ',',
+  'quoteChar' = '"'
+)
+LOCATION 's3://mombasa-unemployment-clean/'
+TBLPROPERTIES ('has_encrypted_data'='false');

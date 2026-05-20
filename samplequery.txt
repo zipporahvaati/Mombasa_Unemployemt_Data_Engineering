@@ -1,0 +1,4 @@
+SELECT sector, gender, COUNT(*) AS unemployed_count
+FROM mombasa_unemployment
+GROUP BY sector, gender
+ORDER BY unemployed_count DESC;
